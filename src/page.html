@@ -23,12 +23,12 @@ button:focus-visible{outline:2px solid #8ee6ff;outline-offset:4px}
 .brand small{display:block;margin-top:5px;letter-spacing:.25em;font-size:9px}
 .weather{display:flex;align-items:center;gap:9px;border:1px solid #9ac7df36;background:#0b1623a6;border-radius:30px;padding:9px 15px;font-size:11px;letter-spacing:.13em;font-weight:700;color:#c7dbe7}
 .weather i{width:7px;height:7px;border-radius:50%;background:#82dfff;box-shadow:0 0 12px #53c9ff}
-.intro{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:0 6vw;pointer-events:none;background:linear-gradient(90deg,rgba(5,12,22,.84) 0%,rgba(5,12,22,.49) 29%,transparent 63%)}
+.intro{position:fixed;inset:0;z-index:2;display:flex;align-items:flex-start;padding:18vh 6vw 0;pointer-events:none;background:radial-gradient(ellipse at 8% 35%,rgba(5,12,22,.74),rgba(5,12,22,.28) 29%,transparent 58%)}
 .intro.hidden{display:none}
-.intro-card{max-width:470px;pointer-events:auto;margin-top:-2vh}
+.intro-card{max-width:350px;pointer-events:auto}
 .eyebrow{display:flex;align-items:center;gap:11px;color:#8ce4ff;font-size:11px;font-weight:800;letter-spacing:.23em}
 .eyebrow:before{content:"";width:32px;height:2px;background:#75dfff;box-shadow:0 0 12px #4bcaff}
-h1{font-size:clamp(48px,7.3vw,108px);font-weight:800;letter-spacing:-.075em;line-height:.94;margin:19px 0 17px;color:#f1f6fa}
+h1{font-size:clamp(48px,6.4vw,94px);font-weight:800;letter-spacing:-.075em;line-height:.94;margin:19px 0 17px;color:#f1f6fa}
 .intro p{color:#c1cdd6;line-height:1.55;font-size:clamp(15px,1.35vw,19px);max-width:380px;margin:0 0 25px}
 .start{background:#a0e8ff;color:#071924;border:0;padding:15px 22px;font-size:14px;font-weight:800;letter-spacing:.03em;display:inline-flex;gap:24px;align-items:center;clip-path:polygon(0 0,100% 0,100% 76%,92% 100%,0 100%)}
 .start:hover{background:#d0f4ff}
@@ -60,10 +60,12 @@ h1{font-size:clamp(48px,7.3vw,108px);font-weight:800;letter-spacing:-.075em;line
 }
 @media(max-width:650px){
  .top{padding:17px 4vw}.brand strong{font-size:14px}.mark{width:35px;height:35px}
- .weather{font-size:9px;padding:7px 9px}.intro{padding:0 5vw;background:linear-gradient(90deg,#050c16ce,transparent)}
+ .weather{font-size:9px;padding:7px 9px}.intro{padding:18vh 5vw 0;background:radial-gradient(ellipse at 0% 30%,#050c16bd,transparent 70%)}
  .hud{bottom:12px;gap:8px}.speedbox{min-width:95px;padding:9px 10px}
  .race{width:95px}.race strong{font-size:13px}.race .label,.maphead .label{font-size:8px}
- .mapbox{width:105px;padding:5px}.mapbox canvas{height:65px}.actions{top:65px}
+ .mapbox{width:86px;padding:5px}.mapbox canvas{height:57px}.actions{top:65px}
+ .speedbox .label{font-size:7px;letter-spacing:.07em}.race .label{letter-spacing:.06em}
+ .maphead .label{font-size:7px;letter-spacing:.06em}.maphead .label:last-child{display:none}
 }
 </style>
 </head>
