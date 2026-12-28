@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a111c">
+<title>Berlin Drive — Nachtfahrt</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Inter,Arial,Helvetica,sans-serif;color:#edf4f8;background:#0a111c;font-synthesis:none}
+html,body,#viewport{width:100%;height:100%;margin:0;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #8ee6ff;outline-offset:4px}
+#viewport{position:fixed;inset:0}
+#viewport canvas{display:block;width:100%;height:100%}
+.vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,22,.48),transparent 20%,transparent 74%,rgba(5,12,22,.66));z-index:1}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:26px 4vw;z-index:3;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:43px;height:43px;display:grid;place-items:center;border:1px solid #81d8f16e;background:#0c1a27b8;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%)}
+.mark svg{width:29px;height:29px}
+.brand strong{font-size:18px;letter-spacing:.12em;font-weight:800;display:block;line-height:1}
+.brand small,.label{font-size:10px;font-weight:700;letter-spacing:.19em;color:#a4b7c6;text-transform:uppercase}
+.brand small{display:block;margin-top:5px;letter-spacing:.25em;font-size:9px}
+.weather{display:flex;align-items:center;gap:9px;border:1px solid #9ac7df36;background:#0b1623a6;border-radius:30px;padding:9px 15px;font-size:11px;letter-spacing:.13em;font-weight:700;color:#c7dbe7}
+.weather i{width:7px;height:7px;border-radius:50%;background:#82dfff;box-shadow:0 0 12px #53c9ff}
+.intro{position:fixed;inset:0;z-index:2;display:flex;align-items:center;padding:0 6vw;pointer-events:none;background:linear-gradient(90deg,rgba(5,12,22,.84) 0%,rgba(5,12,22,.49) 29%,transparent 63%)}
+.intro.hidden{display:none}
+.intro-card{max-width:470px;pointer-events:auto;margin-top:-2vh}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#8ce4ff;font-size:11px;font-weight:800;letter-spacing:.23em}
+.eyebrow:before{content:"";width:32px;height:2px;background:#75dfff;box-shadow:0 0 12px #4bcaff}
+h1{font-size:clamp(48px,7.3vw,108px);font-weight:800;letter-spacing:-.075em;line-height:.94;margin:19px 0 17px;color:#f1f6fa}
+.intro p{color:#c1cdd6;line-height:1.55;font-size:clamp(15px,1.35vw,19px);max-width:380px;margin:0 0 25px}
+.start{background:#a0e8ff;color:#071924;border:0;padding:15px 22px;font-size:14px;font-weight:800;letter-spacing:.03em;display:inline-flex;gap:24px;align-items:center;clip-path:polygon(0 0,100% 0,100% 76%,92% 100%,0 100%)}
+.start:hover{background:#d0f4ff}
+.start span{font-size:20px;line-height:1}
+.hint{margin-top:17px;color:#9cafbe;font-size:11px;letter-spacing:.06em}
+.hud{position:fixed;z-index:3;bottom:25px;left:4vw;right:4vw;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+.speedbox{min-width:180px;padding:14px 19px 15px;border-left:2px solid #87dfff;background:linear-gradient(90deg,#0b1522e6,#0b152279);backdrop-filter:blur(12px)}
+.speedline{display:flex;align-items:baseline;gap:8px;margin:2px 0 1px}
+#speed{font-size:clamp(48px,5.8vw,88px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.075em;line-height:1}
+.unit{font-size:13px;color:#a9c0d0}
+.gear{color:#8ce4ff;font-size:11px;font-weight:700;letter-spacing:.15em;margin-top:8px}
+.race{width:min(300px,28vw);padding-bottom:6px}
+.race-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.race strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.track{height:3px;background:#879eaf52;margin:10px 0 8px;overflow:hidden}
+#progress{height:100%;width:0;background:#8be1ff;box-shadow:0 0 10px #68d6ff}
+.mapbox{width:clamp(130px,15vw,220px);background:#0b1522ce;border:1px solid #8db6ce3d;backdrop-filter:blur(12px);padding:10px 12px}
+.mapbox canvas{width:100%;height:110px;display:block;margin-top:3px}
+.maphead{display:flex;justify-content:space-between;align-items:center}
+.maphead .label{color:#b8c9d4;font-size:9px}
+.actions{position:fixed;top:82px;right:4vw;display:flex;gap:6px;z-index:4}
+.actions button{border:1px solid #9ac7df36;background:#0b1623b8;border-radius:5px;padding:7px 10px;font-size:11px;color:#c3d3de}
+.actions button:hover{background:#20364b}
+.touch{display:none}
+@media(pointer:coarse){
+ .touch{position:fixed;z-index:5;bottom:155px;left:4vw;right:4vw;display:flex;justify-content:space-between;pointer-events:none}
+ .touch div{display:flex;gap:8px}
+ .touch button{pointer-events:auto;touch-action:none;width:52px;height:48px;background:#0b1928b8;border:1px solid #8bdcff80;border-radius:8px;font-weight:700}
+}
+@media(max-width:650px){
+ .top{padding:17px 4vw}.brand strong{font-size:14px}.mark{width:35px;height:35px}
+ .weather{font-size:9px;padding:7px 9px}.intro{padding:0 5vw;background:linear-gradient(90deg,#050c16ce,transparent)}
+ .hud{bottom:12px;gap:8px}.speedbox{min-width:95px;padding:9px 10px}
+ .race{width:95px}.race strong{font-size:13px}.race .label,.maphead .label{font-size:8px}
+ .mapbox{width:105px;padding:5px}.mapbox canvas{height:65px}.actions{top:65px}
+}
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="3D-Fahrspiel"></main>
+<div class="vignette"></div>
+<header class="top">
+ <div class="brand">
+  <div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3 25L13 6h5L8 25H3Z" fill="#8de4ff"/><path d="M13 25L23 6h5L18 25h-5Z" fill="#e1f6ff"/><path d="M23 25l5-9v9h-5Z" fill="#51bce3"/></svg></div>
+  <div><strong>BERLIN DRIVE</strong><small>Street Circuit</small></div>
+ </div>
+ <div class="weather"><i></i> NACHT · REGEN</div>
+</header>
+<div class="actions">
+ <button id="pause" title="Pause (P)">Pause</button>
+ <button id="restart" title="Neu starten (R)">Neustart</button>
+</div>
+<section class="intro" id="overlay">
+ <div class="intro-card">
+  <div class="eyebrow" id="eyebrow">BERLIN · NACHTKURS</div>
+  <h1 id="introTitle">Nachtfahrt</h1>
+  <p id="introText">Fahre durch das regennasse Berlin. Bleib auf der Straße und sammle schnelle Runden.</p>
+  <button class="start" id="start">Fahrt starten <span aria-hidden="true">→</span></button>
+  <div class="hint">W / ↑ Gas · S / ↓ Bremse · A D / ← → Lenken</div>
+ </div>
+</section>
+<footer class="hud">
+ <div class="speedbox">
+  <div class="label">Geschwindigkeit</div>
+  <div class="speedline"><span id="speed">00</span><span class="unit">km/h</span></div>
+  <div class="gear">GANG <span id="gear">N</span></div>
+ </div>
+ <div class="race">
+  <div class="race-row"><span class="label">Runde</span><strong id="lap">01</strong></div>
+  <div class="track"><div id="progress"></div></div>
+  <div class="race-row"><span class="label">Zeit</span><strong id="lapTime">00:00.00</strong></div>
+  <div class="race-row"><span class="label">Bestzeit</span><span class="unit" id="best">--:--.--</span></div>
+ </div>
+ <div class="mapbox">
+  <div class="maphead"><span class="label">Stadtplan</span><span class="label">BER</span></div>
+  <canvas id="map" width="220" height="140"></canvas>
+ </div>
+</footer>
+<div class="touch">
+ <div><button data-key="KeyA" aria-label="Links">←</button><button data-key="KeyD" aria-label="Rechts">→</button></div>
+ <div><button data-key="KeyS">Bremse</button><button data-key="KeyW">Gas</button></div>
+</div>
+<!-- IMPORT_MAP -->
+<!-- GAME -->
+</body>
+</html>
